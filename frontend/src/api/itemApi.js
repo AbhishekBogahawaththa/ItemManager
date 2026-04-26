@@ -1,13 +1,6 @@
 import axios from "axios";
 
-// TODO (Lab Task - Deployment): Change this to your deployed backend URL
-// Example: const BASE_URL = "https://your-app.onrender.com/api/items";
-// For local development, the proxy in package.json handles routing to localhost:5000
-
-const BASE_URL =
-  process.env.REACT_APP_API_URL
-    ? `${process.env.REACT_APP_API_URL}/api/items`
-    : "/api/items";
+const BASE_URL = "https://itemmanager-production-61fa.up.railway.app/api/items";
 
 const api = axios.create({
   baseURL: BASE_URL,
