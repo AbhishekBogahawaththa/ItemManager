@@ -8,7 +8,12 @@ const itemRoutes = require("./routes/itemRoutes");
 const app = express();
 
 // Middleware
-app.use(cors());
+app.use(cors({
+  origin: [
+    "http://localhost:3000",
+    "https://stunning-horse-2718cb.netlify.app/"  // 👈 replace with your actual Netlify URL
+  ]
+}));
 app.use(express.json());
 
 // Routes
@@ -21,7 +26,9 @@ app.get("/", (req, res) => {
 
 // MongoDB Connection
 mongoose
-  .connect(process.env.MONGO_URI)
+  .connect(process.env.MONGO_URI, {
+    dbName: "item-manager",
+  })
   .then(() => {
     console.log("Connected to MongoDB Atlas");
     const PORT = process.env.PORT || 5000;
