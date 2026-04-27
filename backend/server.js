@@ -11,7 +11,7 @@ const app = express();
 app.use(cors({
   origin: [
     "http://localhost:3000",
-    "https://stunning-horse-2718cb.netlify.app/"  // 👈 replace with your actual Netlify URL
+    "https://stunning-horse-2718cb.netlify.app"
   ]
 }));
 app.use(express.json());
